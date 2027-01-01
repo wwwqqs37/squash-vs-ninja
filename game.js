@@ -280,13 +280,50 @@
   window.addEventListener('pointerdown', () => window.sound.ensure(), { once: true });
   $('game-shell').addEventListener('contextmenu', (e) => e.preventDefault());
 
-  // 手机竖屏检测与提示
+  // 手机竖屏检测 & 一键强制横屏（无视系统竖屏锁定 / 微信内置浏览器限制）
   let rotateDismissed = false;
+  let forceLandscape = false;
+  const gameShell = $('game-shell');
+
+  function setForceLandscape(on) {
+    forceLandscape = on;
+    gameShell.classList.toggle('force-landscape', on);
+    $('btn-rotate-toggle').textContent = on ? '↺' : '↻';
+    if (on) {
+      $('rotate-overlay').classList.add('hidden');
+      // 顺带尝试原生方向锁定（支持的安卓浏览器会直接系统横屏）
+      if (screen.orientation && screen.orientation.lock) {
+        screen.orientation.lock('landscape').then(() => {
+          // 如果真横过来了就关闭 CSS 模拟旋转，避免转两次
+          if (window.innerWidth > window.innerHeight) {
+            forceLandscape = false;
+            gameShell.classList.remove('force-landscape');
+          }
+        }).catch(() => {});
+      }
+    }
+    resetJoy();
+  }
+
   function checkOrientation() {
     const isPortrait = window.innerHeight > window.innerWidth;
+    if (!isPortrait && forceLandscape) {
+      // 用户真的把手机横过来了，自动取消 CSS 模拟旋转防止画面歪掉
+      forceLandscape = false;
+      gameShell.classList.remove('force-landscape');
+      $('btn-rotate-toggle').textContent = '↻';
+    }
     const isMobileSize = window.innerWidth <= 920 || window.matchMedia('(pointer: coarse)').matches;
-    $('rotate-overlay').classList.toggle('hidden', !(isPortrait && isMobileSize && !rotateDismissed));
+    $('rotate-overlay').classList.toggle('hidden', !(isPortrait && isMobileSize && !rotateDismissed && !forceLandscape));
   }
+
+  $('btn-force-landscape').addEventListener('click', () => {
+    window.sound.ensure();
+    setForceLandscape(true);
+  });
+  $('btn-rotate-toggle').addEventListener('click', () => {
+    setForceLandscape(!forceLandscape);
+  });
   $('btn-dismiss-rotate').addEventListener('click', () => {
     rotateDismissed = true;
     $('rotate-overlay').classList.add('hidden');
@@ -338,9 +375,12 @@
     const rect = joyBase.getBoundingClientRect();
     const cx = rect.left + rect.width / 2;
     const cy = rect.top + rect.height / 2;
-    const maxR = rect.width * 0.36;
-    let dx = e.clientX - cx;
-    let dy = e.clientY - cy;
+    const maxR = Math.min(rect.width, rect.height) * 0.36;
+    const sx = e.clientX - cx;
+    const sy = e.clientY - cy;
+    // 若开启 CSS 90° 强制横屏，将屏幕触摸偏移逆变换回游戏内部坐标系
+    let dx = forceLandscape ? sy : sx;
+    let dy = forceLandscape ? -sx : sy;
     const dist = Math.hypot(dx, dy);
     if (dist > maxR) {
       dx = (dx / dist) * maxR;
