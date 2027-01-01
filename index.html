@@ -7,8 +7,8 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta name="theme-color" content="#0d111a" />
-  <title>决斗场：暴躁窝瓜 VS 蓝衣忍徒</title>
-  <link rel="stylesheet" href="styles.css?v=6" />
+  <title>决斗场：五雄争霸（火影风 2.5D 对战）</title>
+  <link rel="stylesheet" href="styles.css?v=7" />
 </head>
 <body>
   <div id="game-shell">
@@ -227,31 +227,56 @@
     <!-- 开始界面 -->
     <div id="start-overlay" class="overlay">
       <div class="start-panel">
-        <div class="title-badge">NARUTO-STYLE DUEL ARENA</div>
-        <h1 class="game-title">决斗场 · <span>窝瓜</span> VS <span>忍徒</span></h1>
-        <p class="subtitle">四段普攻 · 双技能集豆 · 木桩替身术 · 秘卷 · 满4豆奥义特写</p>
+        <div class="title-badge">5-FIGHTER BALANCED DUEL ARENA</div>
+        <h1 class="game-title">决斗场 · <span>五雄</span><span>争霸</span></h1>
+        <p class="subtitle">选出 P1 角色（支持 2.5D 走位 · 受击保护自动替身 · 4 豆奥义特写 · 五雄平衡）</p>
 
-        <div class="select-grid">
-          <div class="char-card active" data-char="squash" id="card-squash">
+        <div class="select-grid five-grid">
+          <div class="char-card active" data-char="squash">
             <img src="assets/squash_avatar.png" alt="暴躁窝瓜" />
             <div class="char-info">
-              <div class="char-title">暴躁窝瓜 <span class="role-chip green">强袭/霸体</span></div>
-              <div class="char-moves">
-                技1：泰山压顶 ｜ 技2：重瓜连滚<br />
-                秘卷：霸体(2.6s) ｜ 奥义：巨瓜陨落
-              </div>
+              <div class="char-title">暴躁窝瓜 <span class="role-chip green">重装</span></div>
+              <div class="char-moves">泰山压顶 / 重瓜连滚<br />霸体(2.6s) / 巨瓜陨落</div>
             </div>
           </div>
-          <div class="char-card" data-char="ninja" id="card-ninja">
+          <div class="char-card" data-char="ninja">
             <img src="assets/ninja_avatar.png" alt="蓝衣忍徒" />
             <div class="char-info">
-              <div class="char-title">蓝衣忍徒 <span class="role-chip blue">疾风/体术</span></div>
-              <div class="char-moves">
-                技1：蓝影瞬步(强化) ｜ 技2：追踪气弹<br />
-                秘卷：破霸体雷电击 ｜ 奥义：苍蓝八门
-              </div>
+              <div class="char-title">蓝衣忍徒 <span class="role-chip blue">疾风</span></div>
+              <div class="char-moves">蓝影瞬步 / 追踪气弹<br />破霸体雷击 / 苍蓝八门</div>
             </div>
           </div>
+          <div class="char-card" data-char="whu">
+            <img src="assets/whu_avatar.png" alt="武大雷枪" />
+            <div class="char-info">
+              <div class="char-title">武大雷枪 <span class="role-chip gold">狙刺</span></div>
+              <div class="char-moves">十环追枪 / 奔雷突刺<br />樱花疾风 / 万雷穿杨</div>
+            </div>
+          </div>
+          <div class="char-card" data-char="hu">
+            <img src="assets/hu_avatar.png" alt="胡俊杰" />
+            <div class="char-info">
+              <div class="char-title">胡俊杰 <span class="role-chip emerald">时控</span></div>
+              <div class="char-moves">时限闪拳 / 久候震波<br />回溯回血 / 终焉读秒</div>
+            </div>
+          </div>
+          <div class="char-card" data-char="sasuke">
+            <img src="assets/sasuke_avatar.png" alt="须佐止影" />
+            <div class="char-info">
+              <div class="char-title">须佐止影 <span class="role-chip purple">黑炎</span></div>
+              <div class="char-moves">须佐骨架臂 / 天照业火<br />加具土命 / 天照炎雷</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="p2-pick-row">
+          <span class="opt-label">对手选择</span>
+          <button class="opp-chip active" data-opp="random">随机</button>
+          <button class="opp-chip" data-opp="squash">窝瓜</button>
+          <button class="opp-chip" data-opp="ninja">忍徒</button>
+          <button class="opp-chip" data-opp="whu">雷枪</button>
+          <button class="opp-chip" data-opp="hu">胡俊杰</button>
+          <button class="opp-chip" data-opp="sasuke">须佐</button>
         </div>
 
         <div class="options-row">
@@ -308,7 +333,7 @@
     </div>
   </div>
 
-  <script src="audio.js?v=6"></script>
-  <script src="game.js?v=6"></script>
+  <script src="audio.js?v=7"></script>
+  <script src="game.js?v=7"></script>
 </body>
 </html>
