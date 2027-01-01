@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#0d111a" />
+  <title>决斗场：暴躁窝瓜 VS 蓝衣忍徒</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="game-shell">
+    <canvas id="game-canvas" width="1280" height="720"></canvas>
+
+    <!-- 右上角音效/全屏/菜单快捷按钮 -->
+    <div id="quick-controls">
+      <button id="btn-mute" class="icon-btn" title="音效开关">🔊</button>
+      <button id="btn-fs" class="icon-btn" title="全屏">⛶</button>
+      <button id="btn-menu-mini" class="icon-btn hidden" title="返回菜单">⌂</button>
+    </div>
+
+    <!-- 战斗 HUD -->
+    <div id="hud" class="hidden">
+      <div class="hud-top">
+        <!-- P1 血条与奥义点 -->
+        <div class="fighter-hud left">
+          <div class="avatar-ring p1-ring">
+            <img id="p1-avatar" src="assets/squash_avatar.png" alt="P1" />
+          </div>
+          <div class="bars-col">
+            <div class="name-row">
+              <span class="tag-p1">P1</span>
+              <span id="p1-name" class="fighter-name">暴躁窝瓜</span>
+              <div id="p1-rounds" class="round-pips">
+                <span class="pip"></span><span class="pip"></span>
+              </div>
+            </div>
+            <div class="hp-frame">
+              <div id="p1-hp-lag" class="hp-lag"></div>
+              <div id="p1-hp" class="hp-fill p1-hp"></div>
+            </div>
+            <div class="beans-row">
+              <span class="beans-label">奥义</span>
+              <div id="p1-beans" class="beans">
+                <span class="bean"></span><span class="bean"></span><span class="bean"></span><span class="bean"></span>
+              </div>
+              <span id="p1-armor-badge" class="status-badge hidden">霸体</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 中央倒计时 -->
+        <div class="timer-box">
+          <div class="round-label" id="round-label">第 1 回合</div>
+          <div id="timer-val" class="timer-val">99</div>
+        </div>
+
+        <!-- P2 血条与奥义点 -->
+        <div class="fighter-hud right">
+          <div class="bars-col">
+            <div class="name-row right-align">
+              <div id="p2-rounds" class="round-pips">
+                <span class="pip"></span><span class="pip"></span>
+              </div>
+              <span id="p2-name" class="fighter-name">蓝衣忍徒</span>
+              <span id="p2-tag" class="tag-p2">AI</span>
+            </div>
+            <div class="hp-frame reverse">
+              <div id="p2-hp-lag" class="hp-lag"></div>
+              <div id="p2-hp" class="hp-fill p2-hp"></div>
+            </div>
+            <div class="beans-row right-align">
+              <span id="p2-armor-badge" class="status-badge hidden">霸体</span>
+              <div id="p2-beans" class="beans">
+                <span class="bean"></span><span class="bean"></span><span class="bean"></span><span class="bean"></span>
+              </div>
+              <span class="beans-label">奥义</span>
+            </div>
+          </div>
+          <div class="avatar-ring p2-ring">
+            <img id="p2-avatar" src="assets/ninja_avatar.png" alt="P2" />
+          </div>
+        </div>
+      </div>
+
+      <!-- 连击计数 -->
+      <div id="p1-combo" class="combo-box left hidden">
+        <div class="combo-num">0</div>
+        <div class="combo-text">连击</div>
+        <div class="combo-dmg">伤害 0</div>
+      </div>
+      <div id="p2-combo" class="combo-box right hidden">
+        <div class="combo-num">0</div>
+        <div class="combo-text">连击</div>
+        <div class="combo-dmg">伤害 0</div>
+      </div>
+
+      <!-- 底部火影手游风操作区（支持鼠标拖拽/点击 + 触屏 + 键盘） -->
+      <div id="skill-bar">
+        <!-- 左下角：虚拟摇杆 -->
+        <div class="joystick-zone">
+          <div id="joystick-base" class="joystick-base" aria-label="虚拟摇杆">
+            <span class="joy-arrow up">▲</span>
+            <span class="joy-arrow down">▼</span>
+            <span class="joy-arrow left">◀</span>
+            <span class="joy-arrow right">▶</span>
+            <div id="joystick-knob" class="joystick-knob"></div>
+          </div>
+          <div class="joy-hint">拖动移动 · 上跳 · 下防（<span class="key-cap">WASD</span>）</div>
+        </div>
+
+        <!-- 2P 模式底部中央提示 -->
+        <div id="p2-legend" class="move-hint p2-hint hidden">
+          P2: <span class="key-cap">←/→</span> 移 <span class="key-cap">↑</span> 跳 <span class="key-cap">↓</span> 防
+          <span class="key-cap">1</span> 攻 <span class="key-cap">2</span> 替 <span class="key-cap">3</span> 秘
+          <span class="key-cap">4</span> 技1 <span class="key-cap">5</span> 技2 <span class="key-cap">6</span> 奥义
+        </div>
+
+        <!-- 右下角：火影手游弧形技能轮盘（支持鼠标/触屏） -->
+        <div class="skills-arc">
+          <button class="skill-btn scroll-btn arc-scroll" data-action="scroll" id="btn-scroll">
+            <div class="cd-overlay"></div>
+            <span class="skill-icon" id="p1-scroll-icon">盾</span>
+            <span class="skill-title" id="p1-scroll-name">霸体</span>
+            <span class="skill-cd-num"></span>
+            <span class="key-badge">L</span>
+          </button>
+          <button class="skill-btn sub-btn arc-sub" data-action="sub" id="btn-sub">
+            <div class="cd-overlay"></div>
+            <span class="skill-icon">木</span>
+            <span class="skill-title">替身</span>
+            <span class="skill-cd-num"></span>
+            <span class="key-badge">K</span>
+          </button>
+          <button class="skill-btn sk-btn arc-sk1" data-action="skill1" id="btn-sk1">
+            <div class="cd-overlay"></div>
+            <span class="skill-icon" id="p1-sk1-icon">压</span>
+            <span class="skill-title" id="p1-sk1-name">泰山压顶</span>
+            <span class="skill-cd-num"></span>
+            <span class="key-badge">U</span>
+          </button>
+          <button class="skill-btn sk-btn arc-sk2" data-action="skill2" id="btn-sk2">
+            <div class="cd-overlay"></div>
+            <span class="skill-icon" id="p1-sk2-icon">滚</span>
+            <span class="skill-title" id="p1-sk2-name">重瓜连滚</span>
+            <span class="skill-cd-num"></span>
+            <span class="key-badge">I</span>
+          </button>
+          <button class="skill-btn ult-btn arc-ult" data-action="ult" id="btn-ult">
+            <div class="ult-glow"></div>
+            <span class="skill-icon" id="p1-ult-icon">奥</span>
+            <span class="skill-title" id="p1-ult-name">巨瓜陨落</span>
+            <span class="skill-cost">4豆</span>
+            <span class="key-badge">O</span>
+          </button>
+          <button class="skill-btn normal-btn arc-atk" data-action="attack" id="btn-attack">
+            <span class="skill-icon">攻</span>
+            <span class="skill-title">普攻</span>
+            <span class="key-badge">J</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 奥义全屏特写切入横幅 -->
+    <div id="ult-cutin" class="hidden">
+      <div class="cutin-strip">
+        <div class="cutin-portrait-wrap">
+          <img id="cutin-img" src="assets/squash_avatar.png" alt="cutin" />
+        </div>
+        <div class="cutin-text">
+          <div id="cutin-sub" class="cutin-sub">奥 义 · 终 结</div>
+          <div id="cutin-title" class="cutin-title">巨瓜灭世陨落</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 回合提示文字 -->
+    <div id="announce" class="hidden">
+      <span id="announce-text">ROUND 1</span>
+    </div>
+
+    <!-- 开始界面 -->
+    <div id="start-overlay" class="overlay">
+      <div class="start-panel">
+        <div class="title-badge">NARUTO-STYLE DUEL ARENA</div>
+        <h1 class="game-title">决斗场 · <span>窝瓜</span> VS <span>忍徒</span></h1>
+        <p class="subtitle">四段普攻 · 双技能集豆 · 木桩替身术 · 秘卷 · 满4豆奥义特写</p>
+
+        <div class="select-grid">
+          <div class="char-card active" data-char="squash" id="card-squash">
+            <img src="assets/squash_avatar.png" alt="暴躁窝瓜" />
+            <div class="char-info">
+              <div class="char-title">暴躁窝瓜 <span class="role-chip green">强袭/霸体</span></div>
+              <div class="char-moves">
+                技1：泰山压顶 ｜ 技2：重瓜连滚<br />
+                秘卷：霸体 ｜ 奥义：巨瓜灭世陨落
+              </div>
+            </div>
+          </div>
+          <div class="char-card" data-char="ninja" id="card-ninja">
+            <img src="assets/ninja_avatar.png" alt="蓝衣忍徒" />
+            <div class="char-info">
+              <div class="char-title">蓝衣忍徒 <span class="role-chip blue">疾风/体术</span></div>
+              <div class="char-moves">
+                技1：蓝影瞬步 ｜ 技2：螺旋气弹<br />
+                秘卷：雷电击 ｜ 奥义：苍蓝八门终结
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="options-row">
+          <div class="opt-group">
+            <span class="opt-label">对战模式</span>
+            <button class="opt-btn active" data-mode="ai">人机对战 (VS AI)</button>
+            <button class="opt-btn" data-mode="pvp">双人同屏 (2P)</button>
+          </div>
+          <div class="opt-group" id="diff-group">
+            <span class="opt-label">AI 难度</span>
+            <button class="opt-btn" data-diff="easy">下忍</button>
+            <button class="opt-btn active" data-diff="normal">上忍</button>
+            <button class="opt-btn" data-diff="hard">影级</button>
+          </div>
+        </div>
+
+        <div class="controls-summary">
+          <strong>操作方式：</strong>支持<strong>鼠标/触屏</strong>拖动左下角摇杆 + 点击右下角弧形技能盘，也支持键盘（A/D 移 · W 跳 · S 防 · J 攻 · K 替身 · L 秘卷 · U/I 技能 · O 奥义）
+        </div>
+
+        <button id="btn-start" class="primary-cta">开始决斗</button>
+      </div>
+    </div>
+
+    <!-- 手机竖屏横放提示 -->
+    <div id="rotate-overlay" class="hidden">
+      <div class="rotate-card">
+        <div class="rotate-phone">📱</div>
+        <div class="rotate-title">请将手机横屏游玩</div>
+        <div class="rotate-sub">横屏模式下虚拟摇杆与弧形技能轮盘体验最佳</div>
+        <button id="btn-dismiss-rotate" class="secondary-cta rotate-btn">暂不旋转，继续查看</button>
+      </div>
+    </div>
+
+    <!-- 结算界面 -->
+    <div id="result-overlay" class="overlay hidden">
+      <div class="result-panel">
+        <div id="result-badge" class="result-badge">胜 利</div>
+        <div class="result-portrait">
+          <img id="result-img" src="assets/squash_avatar.png" alt="winner" />
+        </div>
+        <h2 id="result-winner" class="result-winner">暴躁窝瓜 获胜！</h2>
+        <div id="result-stats" class="result-stats"></div>
+        <div class="result-actions">
+          <button id="btn-rematch" class="primary-cta">再来一局</button>
+          <button id="btn-back-menu" class="secondary-cta">返回选人</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="audio.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
