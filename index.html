@@ -13,10 +13,11 @@
   <div id="game-shell">
     <canvas id="game-canvas" width="1280" height="720"></canvas>
 
-    <!-- 右上角音效/全屏/菜单快捷按钮 -->
+    <!-- 右上角音效/全屏/旋转/菜单快捷按钮 -->
     <div id="quick-controls">
       <button id="btn-mute" class="icon-btn" title="音效开关">🔊</button>
       <button id="btn-fs" class="icon-btn" title="全屏">⛶</button>
+      <button id="btn-rotate-toggle" class="icon-btn" title="强制横屏切换">↻</button>
       <button id="btn-menu-mini" class="icon-btn hidden" title="返回菜单">⌂</button>
     </div>
 
@@ -237,9 +238,14 @@
     <div id="rotate-overlay" class="hidden">
       <div class="rotate-card">
         <div class="rotate-phone">📱</div>
-        <div class="rotate-title">请将手机横屏游玩</div>
-        <div class="rotate-sub">横屏模式下虚拟摇杆与弧形技能轮盘体验最佳</div>
-        <button id="btn-dismiss-rotate" class="secondary-cta rotate-btn">暂不旋转，继续查看</button>
+        <div class="rotate-title">切换横屏 · 畅快开战</div>
+        <div class="rotate-sub">
+          如果手机开了「竖屏锁定」或在微信内打开导致无法自动横屏，点击下方按钮即可<strong>一键强制横屏</strong>！
+        </div>
+        <div class="rotate-actions">
+          <button id="btn-force-landscape" class="primary-cta rotate-cta">一键强制横屏开玩</button>
+          <button id="btn-dismiss-rotate" class="secondary-cta rotate-btn">暂不旋转，竖屏查看</button>
+        </div>
       </div>
     </div>
 
