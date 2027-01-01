@@ -14,7 +14,8 @@
   const LEFT_WALL = 72;
   const RIGHT_WALL = W - 72;
   const GRAVITY = 2200;
-  const MAX_HP = 1000;
+  const MAX_HP = 2800;
+  const PROTECT_MAX = 560; // 单套连击满 560（约 20% 血量）自动触发保护替身
   const ROUND_TIME = 99;
 
   // 预加载角色图片
@@ -697,8 +698,7 @@
 
     if (hasArmor) return true;
 
-    // 连击受击保护条（满 340 自动触发火影式「保护·自动替身」无敌脱离！）
-    const PROTECT_MAX = 340;
+    // 连击受击保护条（满 PROTECT_MAX 自动触发火影式「保护·自动替身」无敌脱离！）
     defender.protectDmg = Math.min(PROTECT_MAX, defender.protectDmg + finalDmg);
     if (defender.protectDmg >= PROTECT_MAX && !opts.ignoreProtect) {
       defender.protectDmg = PROTECT_MAX;
@@ -984,7 +984,7 @@
       if (f.protectFlash <= 0) f.protectDmg = 0;
     } else if (!['hurt', 'knockdown'].includes(f.state) && f.protectDmg > 0) {
       // 脱战后保护条缓慢回落
-      f.protectDmg = Math.max(0, f.protectDmg - 110 * dt);
+      f.protectDmg = Math.max(0, f.protectDmg - 140 * dt);
     }
     if (f.comboWindow > 0) f.comboWindow = Math.max(0, f.comboWindow - dt);
     if (f.attackBuffer > 0) f.attackBuffer = Math.max(0, f.attackBuffer - dt);
@@ -1268,7 +1268,7 @@
           spawnSmoke(f.x, f.z, 16);
           if (Math.abs(opp.x - f.x) < 210 && Math.abs(opp.z - f.z) < 125) {
             applyHit(f, opp, {
-              dmg: 180, kbX: 360, kbH: 740, hitstun: 0.9,
+              dmg: 280, kbX: 360, kbH: 740, hitstun: 0.9,
               heavy: true, ignoreProtect: true, knockdown: true, hitstopDur: 0.14
             });
           }
@@ -1307,7 +1307,7 @@
           screenFlash = 0.72;
           spawnBurst(opp.x, opp.z - 70, '#7dd3fc', 50, 580, 9);
           applyHit(f, opp, {
-            dmg: 175, kbX: 460, kbH: 740, hitstun: 0.9,
+            dmg: 280, kbX: 460, kbH: 740, hitstun: 0.9,
             heavy: true, ignoreProtect: true, knockdown: true, hitstopDur: 0.14
           });
         }
@@ -1426,9 +1426,9 @@
     $('p2-hp-lag').style.width = `${p2Pct}%`;
     $('p2-hp').classList.toggle('danger', p2Pct <= 25);
 
-    // 更新受击保护条（340 为满值触发自动替身）
-    const p1ProtPct = Math.min(100, (p1.protectDmg / 340) * 100);
-    const p2ProtPct = Math.min(100, (p2.protectDmg / 340) * 100);
+    // 更新受击保护条（PROTECT_MAX 为满值触发自动替身）
+    const p1ProtPct = Math.min(100, (p1.protectDmg / PROTECT_MAX) * 100);
+    const p2ProtPct = Math.min(100, (p2.protectDmg / PROTECT_MAX) * 100);
     const p1PEl = $('p1-protect');
     const p2PEl = $('p2-protect');
     p1PEl.style.width = `${p1ProtPct}%`;
