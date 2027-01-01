@@ -95,8 +95,8 @@ html, body {
 }
 
 .avatar-ring {
-  width: 66px;
-  height: 66px;
+  width: 74px;
+  height: 74px;
   flex-shrink: 0;
   border-radius: 50%;
   overflow: hidden;
@@ -170,16 +170,87 @@ html, body {
 
 .hp-frame {
   position: relative;
-  height: 22px;
-  background: rgba(10, 14, 22, 0.86);
-  border: 2px solid #e6c67d;
-  border-radius: 4px;
+  height: 32px;
+  background: rgba(10, 14, 22, 0.9);
+  border: 3px solid #f0ce82;
+  border-radius: 5px;
   overflow: hidden;
-  transform: skewX(-14deg);
-  box-shadow: inset 0 2px 5px rgba(0,0,0,0.8), 0 3px 10px rgba(0,0,0,0.45);
+  transform: skewX(-12deg);
+  box-shadow: inset 0 3px 7px rgba(0,0,0,0.85), 0 4px 12px rgba(0,0,0,0.5);
 }
 .hp-frame.reverse {
-  transform: skewX(14deg);
+  transform: skewX(12deg);
+}
+.hp-gloss {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 38%;
+  background: linear-gradient(180deg, rgba(255,255,255,0.28), rgba(255,255,255,0));
+  pointer-events: none;
+  z-index: 3;
+}
+.hp-ticks {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: space-evenly;
+  pointer-events: none;
+  z-index: 4;
+}
+.hp-ticks span {
+  width: 1.5px;
+  height: 100%;
+  background: rgba(10, 14, 22, 0.35);
+}
+
+/* 火影风受击保护条 */
+.protect-row {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 4px;
+}
+.protect-row.right-align {
+  justify-content: flex-end;
+}
+.protect-label {
+  font-size: 9px;
+  font-weight: 800;
+  color: #7dd3fc;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.9);
+  letter-spacing: 1px;
+}
+.protect-frame {
+  position: relative;
+  width: 64%;
+  height: 8px;
+  background: rgba(8, 12, 22, 0.85);
+  border: 1.5px solid rgba(125, 211, 252, 0.55);
+  border-radius: 4px;
+  overflow: hidden;
+  transform: skewX(-12deg);
+}
+.protect-frame.reverse {
+  transform: skewX(12deg);
+}
+.protect-fill {
+  position: absolute;
+  top: 0; bottom: 0; left: 0;
+  width: 0%;
+  background: linear-gradient(90deg, #38bdf8 0%, #fbbf24 65%, #ef4444 100%);
+  box-shadow: 0 0 8px rgba(251, 191, 36, 0.6);
+  transition: width 0.08s linear;
+}
+.protect-frame.reverse .protect-fill {
+  left: auto;
+  right: 0;
+  background: linear-gradient(270deg, #38bdf8 0%, #fbbf24 65%, #ef4444 100%);
+}
+.protect-fill.triggered {
+  background: #fef08a !important;
+  box-shadow: 0 0 12px #fef08a !important;
 }
 
 .hp-lag {
@@ -438,11 +509,11 @@ html, body {
   font-size: 11px;
 }
 
-/* 右下角：火影手游弧形技能轮盘 */
+/* 右下角：王者荣耀/火影手游风差异化弧形技能盘 */
 .skills-arc {
   position: relative;
-  width: 326px;
-  height: 205px;
+  width: 368px;
+  height: 236px;
   pointer-events: auto;
   flex-shrink: 0;
 }
@@ -450,20 +521,151 @@ html, body {
 .skills-arc .skill-btn {
   position: absolute;
   touch-action: none;
+  overflow: visible;
 }
 
-/* 经典扇形布局（以右下角普攻为圆心） */
-.arc-atk    { right: 4px;   bottom: 6px;   width: 86px !important; height: 86px !important; }
-.arc-sk1    { right: 102px; bottom: 8px;   width: 66px !important; height: 66px !important; }
-.arc-sk2    { right: 86px;  bottom: 84px;  width: 66px !important; height: 66px !important; }
-.arc-ult    { right: 6px;   bottom: 106px; width: 72px !important; height: 72px !important; }
-.arc-sub    { right: 178px; bottom: 8px;   width: 58px !important; height: 58px !important; }
-.arc-scroll { right: 168px; bottom: 78px;  width: 56px !important; height: 56px !important; }
+/* 清晰拉开的扇形布局（以右下角普攻为圆心） */
+.arc-atk    { right: 6px;   bottom: 8px;   width: 96px !important; height: 96px !important; }
+.arc-sk1    { right: 122px; bottom: 12px;  width: 72px !important; height: 72px !important; }
+.arc-sk2    { right: 102px; bottom: 100px; width: 72px !important; height: 72px !important; }
+.arc-ult    { right: 10px;  bottom: 128px; width: 80px !important; height: 80px !important; }
+.arc-sub    { right: 214px; bottom: 16px;  width: 60px !important; height: 60px !important; }
+.arc-scroll { right: 202px; bottom: 96px;  width: 58px !important; height: 58px !important; }
 
-.arc-atk .skill-icon { font-size: 26px; }
-.arc-atk .skill-title { font-size: 11px; }
-.arc-sub .skill-icon, .arc-scroll .skill-icon { font-size: 18px; }
-.arc-sub .skill-title, .arc-scroll .skill-title { font-size: 9px; }
+/* 差异化视觉形态 */
+.normal-btn {
+  border: 3.5px solid #fff3b0 !important;
+  background: radial-gradient(circle at 32% 28%, #fbbf24 0%, #d97706 48%, #7c2d12 100%) !important;
+  box-shadow: 0 0 0 4px rgba(251, 191, 36, 0.28), 0 8px 22px rgba(0, 0, 0, 0.68), inset 0 2px 6px rgba(255,255,255,0.45) !important;
+}
+.atk-ring-deco {
+  position: absolute;
+  inset: 6px;
+  border-radius: 50%;
+  border: 1.5px dashed rgba(255, 245, 190, 0.65);
+  pointer-events: none;
+}
+.atk-svg { width: 46px; height: 46px; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.55)); }
+.atk-label {
+  font-size: 11px;
+  font-weight: 900;
+  color: #fff8db;
+  letter-spacing: 1px;
+  margin-top: -3px;
+  text-shadow: 0 1px 4px rgba(0,0,0,0.9);
+}
+
+.sk1-btn {
+  border: 3px solid #67e8f9 !important;
+  background: radial-gradient(circle at 30% 25%, #22d3ee 0%, #0284c7 52%, #082f49 100%) !important;
+  box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.24), 0 6px 18px rgba(0,0,0,0.62) !important;
+}
+.sk2-btn {
+  border: 3px solid #6ee7b7 !important;
+  background: radial-gradient(circle at 30% 25%, #34d399 0%, #059669 52%, #022c22 100%) !important;
+  box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.24), 0 6px 18px rgba(0,0,0,0.62) !important;
+}
+.sk-ring-tag {
+  position: absolute;
+  top: -7px;
+  left: -4px;
+  width: 19px;
+  height: 19px;
+  border-radius: 5px;
+  transform: rotate(-10deg);
+  background: #0f172a;
+  border: 1.5px solid #fde68a;
+  color: #fde68a;
+  font-size: 10px;
+  font-weight: 900;
+  line-height: 16px;
+  text-align: center;
+  z-index: 4;
+}
+
+.sub-btn {
+  border-radius: 16px !important;
+  transform: rotate(0deg);
+  border: 2.5px solid #e6b882 !important;
+  background: linear-gradient(145deg, #a46a39 0%, #5c3214 60%, #2d1708 100%) !important;
+  box-shadow: 0 6px 14px rgba(0,0,0,0.62), inset 0 1px 3px rgba(255,230,190,0.35) !important;
+}
+.scroll-btn {
+  border-radius: 12px !important;
+  transform: rotate(0deg);
+  border: 2.5px solid #d8b4fe !important;
+  background: linear-gradient(145deg, #9333ea 0%, #581c87 60%, #2e1065 100%) !important;
+  box-shadow: 0 6px 14px rgba(0,0,0,0.62), inset 0 1px 3px rgba(243,232,255,0.4) !important;
+}
+
+.ult-btn {
+  border: 3.5px solid #cbd5e1 !important;
+  background: radial-gradient(circle at 30% 25%, #64748b 0%, #334155 58%, #0f172a 100%) !important;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.65) !important;
+}
+.ult-crown {
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 2px solid rgba(251, 191, 36, 0.3);
+  pointer-events: none;
+}
+.ult-btn.ready {
+  border-color: #fff3b0 !important;
+  background: radial-gradient(circle at 32% 28%, #fb923c 0%, #dc2626 52%, #7f1d1d 100%) !important;
+  box-shadow: 0 0 0 4px rgba(251, 191, 36, 0.45), 0 0 26px rgba(239, 68, 68, 0.95) !important;
+  animation: ultPulse 0.85s infinite alternate;
+}
+.ult-btn.ready .ult-crown {
+  border: 2.5px solid #fef08a;
+  box-shadow: 0 0 16px rgba(254, 240, 138, 0.9);
+}
+
+.btn-svg {
+  width: 34px;
+  height: 34px;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 3px rgba(0,0,0,0.6));
+}
+.sub-btn .btn-svg, .scroll-btn .btn-svg { width: 28px; height: 28px; }
+.ult-btn .btn-svg { width: 38px; height: 38px; }
+
+.skill-label-pill {
+  position: absolute;
+  bottom: -9px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 1px 6px;
+  border-radius: 8px;
+  background: rgba(10, 15, 26, 0.92);
+  border: 1px solid rgba(255, 224, 150, 0.45);
+  color: #f8fafc;
+  font-size: 9px;
+  font-weight: 800;
+  white-space: nowrap;
+  z-index: 4;
+  text-shadow: 0 1px 2px #000;
+}
+.ult-pill {
+  border-color: rgba(251, 191, 36, 0.85);
+  color: #fef08a;
+}
+.skill-btn.on-cd .btn-svg { opacity: 0.18; }
+.skill-cost {
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0 6px;
+  border-radius: 8px;
+  background: #450a0a;
+  border: 1px solid #fbbf24;
+  font-size: 9px;
+  color: #fde68a;
+  font-weight: 800;
+  white-space: nowrap;
+  z-index: 4;
+}
 
 .skill-btn {
   position: relative;
@@ -992,12 +1194,15 @@ html, body {
   gap: 6px;
   width: 41%;
 }
-#game-shell.force-landscape .avatar-ring { width: 42px; height: 42px; }
+#game-shell.force-landscape .avatar-ring { width: 48px; height: 48px; }
 #game-shell.force-landscape .fighter-name { font-size: 12px; }
 #game-shell.force-landscape .tag-p1,
 #game-shell.force-landscape .tag-p2 { font-size: 9px; padding: 0 4px; }
 #game-shell.force-landscape .pip { width: 9px; height: 9px; }
-#game-shell.force-landscape .hp-frame { height: 14px; border-width: 1.5px; }
+#game-shell.force-landscape .hp-frame { height: 22px; border-width: 2px; }
+#game-shell.force-landscape .protect-row { margin-top: 2px; }
+#game-shell.force-landscape .protect-frame { height: 6px; width: 68%; }
+#game-shell.force-landscape .protect-label { font-size: 8px; }
 #game-shell.force-landscape .beans-row { margin-top: 3px; gap: 4px; }
 #game-shell.force-landscape .beans-label { font-size: 9px; }
 #game-shell.force-landscape .beans { gap: 4px; }
@@ -1023,19 +1228,23 @@ html, body {
 #game-shell.force-landscape .joystick-knob { width: 42px; height: 42px; margin-left: -21px; margin-top: -21px; }
 #game-shell.force-landscape .joy-arrow { font-size: 10px; }
 #game-shell.force-landscape .joy-hint { font-size: 9px; padding: 1px 6px; }
-#game-shell.force-landscape .skills-arc { width: 244px; height: 154px; }
-#game-shell.force-landscape .arc-atk    { right: 2px;   bottom: 2px;  width: 66px !important; height: 66px !important; }
-#game-shell.force-landscape .arc-sk1    { right: 76px;  bottom: 4px;  width: 50px !important; height: 50px !important; }
-#game-shell.force-landscape .arc-sk2    { right: 64px;  bottom: 62px; width: 50px !important; height: 50px !important; }
-#game-shell.force-landscape .arc-ult    { right: 4px;   bottom: 78px; width: 54px !important; height: 54px !important; }
-#game-shell.force-landscape .arc-sub    { right: 134px; bottom: 4px;  width: 44px !important; height: 44px !important; }
-#game-shell.force-landscape .arc-scroll { right: 126px; bottom: 58px; width: 44px !important; height: 44px !important; }
-#game-shell.force-landscape .arc-atk .skill-icon { font-size: 20px; }
-#game-shell.force-landscape .arc-atk .skill-title { font-size: 9px; }
-#game-shell.force-landscape .skill-icon { font-size: 15px; }
-#game-shell.force-landscape .skill-title { font-size: 8px; }
-#game-shell.force-landscape .skill-cost { font-size: 7px; }
-#game-shell.force-landscape .skill-cd-num { font-size: 15px; }
+#game-shell.force-landscape .skills-arc { width: 274px; height: 176px; }
+#game-shell.force-landscape .arc-atk    { right: 2px;   bottom: 4px;  width: 72px !important; height: 72px !important; }
+#game-shell.force-landscape .arc-sk1    { right: 88px;  bottom: 8px;  width: 54px !important; height: 54px !important; }
+#game-shell.force-landscape .arc-sk2    { right: 74px;  bottom: 74px; width: 54px !important; height: 54px !important; }
+#game-shell.force-landscape .arc-ult    { right: 6px;   bottom: 94px; width: 58px !important; height: 58px !important; }
+#game-shell.force-landscape .arc-sub    { right: 156px; bottom: 10px; width: 46px !important; height: 46px !important; }
+#game-shell.force-landscape .arc-scroll { right: 146px; bottom: 68px; width: 44px !important; height: 44px !important; }
+#game-shell.force-landscape .atk-svg { width: 34px; height: 34px; }
+#game-shell.force-landscape .atk-label { font-size: 9px; }
+#game-shell.force-landscape .btn-svg { width: 25px; height: 25px; }
+#game-shell.force-landscape .ult-btn .btn-svg { width: 28px; height: 28px; }
+#game-shell.force-landscape .sub-btn .btn-svg,
+#game-shell.force-landscape .scroll-btn .btn-svg { width: 22px; height: 22px; }
+#game-shell.force-landscape .skill-label-pill { font-size: 8px; bottom: -7px; padding: 0 5px; }
+#game-shell.force-landscape .sk-ring-tag { width: 15px; height: 15px; font-size: 8px; line-height: 13px; }
+#game-shell.force-landscape .skill-cost { font-size: 7px; top: -6px; }
+#game-shell.force-landscape .skill-cd-num { font-size: 16px; }
 #game-shell.force-landscape .key-badge { display: none; }
 
 #game-shell.force-landscape .cutin-strip { height: 128px; gap: 18px; }
@@ -1104,13 +1313,16 @@ html, body {
     width: 41%;
   }
   .avatar-ring {
-    width: 42px;
-    height: 42px;
+    width: 48px;
+    height: 48px;
   }
   .fighter-name { font-size: 12px; }
   .tag-p1, .tag-p2 { font-size: 9px; padding: 0 4px; }
   .pip { width: 9px; height: 9px; }
-  .hp-frame { height: 14px; border-width: 1.5px; }
+  .hp-frame { height: 22px; border-width: 2px; }
+  .protect-row { margin-top: 2px; }
+  .protect-frame { height: 6px; width: 68%; }
+  .protect-label { font-size: 8px; }
   .beans-row { margin-top: 3px; gap: 4px; }
   .beans-label { font-size: 9px; }
   .beans { gap: 4px; }
@@ -1139,20 +1351,23 @@ html, body {
   .joy-arrow { font-size: 10px; }
   .joy-hint { font-size: 9px; padding: 1px 6px; }
 
-  .skills-arc { width: 244px; height: 154px; }
-  .arc-atk    { right: 2px;   bottom: 2px;  width: 66px !important; height: 66px !important; }
-  .arc-sk1    { right: 76px;  bottom: 4px;  width: 50px !important; height: 50px !important; }
-  .arc-sk2    { right: 64px;  bottom: 62px; width: 50px !important; height: 50px !important; }
-  .arc-ult    { right: 4px;   bottom: 78px; width: 54px !important; height: 54px !important; }
-  .arc-sub    { right: 134px; bottom: 4px;  width: 44px !important; height: 44px !important; }
-  .arc-scroll { right: 126px; bottom: 58px; width: 44px !important; height: 44px !important; }
+  .skills-arc { width: 274px; height: 176px; }
+  .arc-atk    { right: 2px;   bottom: 4px;  width: 72px !important; height: 72px !important; }
+  .arc-sk1    { right: 88px;  bottom: 8px;  width: 54px !important; height: 54px !important; }
+  .arc-sk2    { right: 74px;  bottom: 74px; width: 54px !important; height: 54px !important; }
+  .arc-ult    { right: 6px;   bottom: 94px; width: 58px !important; height: 58px !important; }
+  .arc-sub    { right: 156px; bottom: 10px; width: 46px !important; height: 46px !important; }
+  .arc-scroll { right: 146px; bottom: 68px; width: 44px !important; height: 44px !important; }
 
-  .arc-atk .skill-icon { font-size: 20px; }
-  .arc-atk .skill-title { font-size: 9px; }
-  .skill-icon { font-size: 15px; }
-  .skill-title { font-size: 8px; }
-  .skill-cost { font-size: 7px; }
-  .skill-cd-num { font-size: 15px; }
+  .atk-svg { width: 34px; height: 34px; }
+  .atk-label { font-size: 9px; }
+  .btn-svg { width: 25px; height: 25px; }
+  .ult-btn .btn-svg { width: 28px; height: 28px; }
+  .sub-btn .btn-svg, .scroll-btn .btn-svg { width: 22px; height: 22px; }
+  .skill-label-pill { font-size: 8px; bottom: -7px; padding: 0 5px; }
+  .sk-ring-tag { width: 15px; height: 15px; font-size: 8px; line-height: 13px; }
+  .skill-cost { font-size: 7px; top: -6px; }
+  .skill-cd-num { font-size: 16px; }
   .key-badge { display: none; }
 
   .cutin-strip { height: 128px; gap: 18px; }
